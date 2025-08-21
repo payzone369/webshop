@@ -1,0 +1,214 @@
+/* =============================================================================
+   ByteBazaar — Modern Cart Styles
+============================================================================= */
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px; /* Main content and a fixed-width sidebar */
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+/* --- Cart Items List --- */
+.cart-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 96px 1fr auto auto; /* thumb, meta, qty, total */
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface-2);
+  border: 1px solid color-mix(in lab, var(--text), transparent 92%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.cart-item-thumb img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 12px;
+  display: block;
+  background: var(--surface);
+}
+
+.cart-item-meta .title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.cart-item-meta .price {
+  color: var(--muted);
+  margin: 0.1rem 0 0.35rem;
+}
+.cart-item-meta .remove-link {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.cart-item-meta .remove-link:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.cart-item-qty .qty-input {
+  width: 72px;
+  padding: 0.5rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in lab, var(--text), transparent 85%);
+  text-align: center;
+  background: var(--bg);
+}
+.cart-item-qty .qty-input:focus {
+  border-color: var(--brand);
+}
+
+.cart-item-total {
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-align: right;
+  min-width: 90px;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in lab, var(--text), transparent 90%);
+}
+
+/* --- Order Summary Sidebar --- */
+.order-summary {
+  position: sticky;
+  top: 88px; /* Header height + some margin */
+  align-self: start;
+}
+
+.summary-card {
+  background: var(--surface-2);
+  border: 1px solid color-mix(in lab, var(--text), transparent 90%);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 4vw, 1.5rem);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 1rem;
+}
+.summary-card h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.totals-list {
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.totals-list .row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  color: var(--muted);
+}
+.totals-list .row dt {
+  font-weight: 500;
+}
+.totals-list .row.total {
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--text);
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in lab, var(--text), transparent 90%);
+}
+
+.summary-actions .w-full {
+  width: 100%;
+}
+
+.secure-badges {
+  text-align: center;
+  font-size: 0.9rem;
+}
+.secure-badges p {
+  margin: 0.25rem 0;
+}
+
+/* --- Empty Cart State --- */
+.cart-empty {
+  border: 1px dashed color-mix(in lab, var(--text), transparent 88%);
+  border-radius: var(--radius);
+  padding: clamp(2rem, 8vw, 4rem);
+  text-align: center;
+  display: grid;
+  place-items: center;
+  gap: 0.25rem;
+  background: var(--surface);
+}
+.cart-empty .empty-icon {
+  width: 48px;
+  height: 48px;
+  background: var(--surface-2);
+  color: var(--muted);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.75rem;
+}
+.cart-empty .empty-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+.cart-empty h2 {
+  margin: 0;
+}
+.cart-empty p {
+  max-width: 40ch;
+  margin-bottom: 1rem;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 960px) {
+  .cart-layout {
+    grid-template-columns: 1fr; /* Stack columns */
+  }
+  .order-summary {
+    position: static; /* Unstick the summary card */
+  }
+}
+
+@media (max-width: 600px) {
+  .cart-item {
+    grid-template-columns: 72px 1fr auto; /* thumb, meta, total */
+    gap: 0.75rem;
+  }
+  .cart-item-thumb img {
+    width: 72px;
+    height: 72px;
+  }
+  .cart-item-qty {
+    grid-column: 2; /* Move quantity input below the meta info */
+    grid-row: 2;
+    justify-self: start;
+  }
+  .cart-item-total {
+    grid-column: 3;
+    grid-row: 1 / span 2; /* Span across both rows */
+    align-self: center;
+  }
+  .cart-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .cart-actions .btn {
+    width: 100%;
+  }
+}

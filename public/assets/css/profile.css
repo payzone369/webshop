@@ -1,0 +1,84 @@
+/* =============================================================================
+   ByteBazaar — Modern Profile Page Styles
+============================================================================= */
+
+.profile-header {
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--surface-2);
+}
+.profile-header h1 {
+  margin: 0;
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr; /* Sidebar and main content area */
+  gap: clamp(1.5rem, 4vw, 2.5rem);
+  align-items: start;
+}
+
+/* --- Profile Navigation Sidebar --- */
+.profile-nav-container {
+  position: sticky;
+  top: 88px; /* Header height + margin */
+  align-self: start;
+}
+
+.profile-nav {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.profile-nav a {
+  display: block;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.profile-nav a:hover {
+  background-color: var(--surface);
+  color: var(--text);
+}
+
+.profile-nav a.active {
+  background-color: var(--surface-2);
+  color: var(--text);
+  border-color: color-mix(in lab, var(--text), transparent 90%);
+}
+
+/* --- Profile Content Area --- */
+.profile-content {
+  background: var(--surface);
+  border: 1px solid var(--surface-2);
+  border-radius: var(--radius);
+  padding: clamp(1rem, 4vw, 2rem);
+  min-height: 300px;
+}
+
+.profile-content h2 {
+  margin-top: 0;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 860px) {
+  .profile-layout {
+    grid-template-columns: 1fr; /* Stack sidebar on top of content */
+  }
+  .profile-nav-container {
+    position: static;
+  }
+  .profile-nav {
+    /* Arrange links horizontally on mobile for a tab-like feel */
+    grid-auto-flow: column;
+    overflow-x: auto;
+    padding-bottom: 0.5rem; /* For scrollbar spacing */
+  }
+  .profile-nav a {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,312 @@
+/* =============================================================================
+   ByteBazaar — Finalni, profinjeni stilovi za stranicu proizvoda (V3)
+============================================================================= */
+
+.product-layout {
+  display: grid;
+  /* NOVI OMJER: Slika zauzima 2 dijela, detalji 3. Slika je sada osjetno manja. */
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: start;
+}
+
+/* --- Lijeva kolona: Slika --- */
+.product-media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4/3; /* Vraćamo na 4/3, manje je visoko od 1/1 */
+  object-fit: cover;
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in lab, var(--text), transparent 90%);
+}
+
+/* --- Desna kolona: Detalji --- */
+.product-details {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Naslov i podaci ispod njega */
+.category-link {
+  font-weight: 600;
+  color: var(--brand);
+}
+.product-details h1 {
+  font-size: clamp(1.8rem, 1.5rem + 2vw, 2.4rem);
+  margin: 0.25rem 0 0.5rem;
+}
+.product-details .subtitle {
+  font-size: 1.1rem;
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+.meta-tags-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--surface-2);
+}
+.meta-tag {
+  font-size: 0.85rem;
+  font-weight: 500;
+  padding: 0.4rem 0.8rem;
+  border-radius: 99px;
+  background-color: var(--surface-2);
+}
+
+/* Cijena */
+.price-box {
+  display: flex; /* Aktiviramo Flexbox */
+  justify-content: space-between; /* Elemente gura na suprotne strane */
+  align-items: center; /* Vertikalno ih poravnava u sredinu */
+  margin-bottom: 1rem;
+}
+.price-box .price {
+  font-size: 2.5rem;
+  font-weight: 900; /* Jači font za bolji isticanje */
+  color: var(--brand);
+  margin-right: 1rem;
+}
+.price-box .price-old {
+  font-size: 1.75rem;
+  color: var(--muted);
+  text-decoration: line-through;
+  margin-right: auto;
+}
+
+/* Glavne akcije za kupovinu */
+.purchase-actions {
+  background: var(--surface);
+  border: 1px solid color-mix(in lab, var(--text), transparent 92%);
+  border-radius: var(--radius);
+  padding: 2rem;
+  margin: 1rem 0rem;
+}
+.add-to-cart-form {
+  display: flex;
+  gap: 1.75rem;
+}
+.qty-input {
+  width: 70px;
+  flex-shrink: 0;
+  text-align: center;
+  border-radius: 10px;
+  border: 1px solid color-mix(in lab, var(--text), transparent 85%);
+  background: var(--bg);
+  padding: 0.9rem 0.5rem; /* Povećavamo visinu kroz padding */
+  font-size: 1.1rem; /* Malo veći font za bolju čitljivost */
+}
+.btn-cart {
+  padding: 0.9rem 1.5rem; /* Usklađujemo visinu s input poljem i malo ga širimo radi balansa */
+  font-size: 1rem; /* Usklađujemo veličinu fonta */
+}
+
+.btn-review {
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+}
+
+.product-actions {
+  margin-top: 0.75rem;
+  text-align: center;
+}
+.wishlist-btn {
+  background: none;
+  border: none;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.5rem;
+  font-size: 2.5rem; /* Povećavamo ikonu srca */
+  line-height: 1; /* Osigurava bolje poravnanje */
+}
+.wishlist-btn:hover {
+  color: var(--brand);
+}
+.wishlist-btn::before {
+  content: "♡ ";
+}
+.wishlist-btn.active::before {
+  content: "♥ ";
+  color: var(--accent);
+}
+
+/* Opis na dnu */
+.description {
+  margin-top: 1rem;
+}
+.description h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+.description p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+/* Responsivni dizajn */
+@media (max-width: 900px) {
+  .product-layout {
+    grid-template-columns: 1fr;
+  }
+  .product-media {
+    width: 70%;
+    margin: 0 auto;
+  }
+}
+
+/* ========== Stilovi za recenzije ========== */
+
+/* Sažetak ocjena ispod naslova proizvoda */
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.rating-summary .review-count {
+  color: var(--muted);
+  text-decoration: none;
+}
+.rating-summary .review-count:hover {
+  text-decoration: underline;
+}
+
+/* Glavni kontejner sekcije */
+.reviews-section {
+  border-top: 1px solid var(--surface-2);
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+/* Forma za recenziju */
+.review-form-container {
+  background: var(--surface);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  margin-bottom: 2.5rem;
+}
+.review-form-container h4 {
+  margin-top: 0;
+}
+.form-group {
+  margin-bottom: 1rem;
+}
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.form-control {
+  width: 100%;
+  padding: 0.75rem;
+  border-radius: 10px;
+  border: 1px solid color-mix(in lab, var(--text), transparent 85%);
+  background: var(--bg);
+  font: inherit;
+}
+
+/* Stil za unos zvjezdica */
+.star-rating-input {
+  display: inline-flex;
+  flex-direction: row-reverse; /* Obrnuti smjer za hover efekt */
+}
+.star-rating-input input {
+  display: none;
+}
+.star-rating-input label {
+  font-size: 2rem;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 0 0.1rem;
+}
+.star-rating-input input:checked ~ label,
+.star-rating-input label:hover,
+.star-rating-input label:hover ~ label {
+  color: #f59e0b;
+}
+
+/* Lista recenzija */
+.review-list {
+  display: grid;
+  gap: 1.5rem;
+}
+.review-card {
+  border-bottom: 1px solid var(--surface-2);
+  padding-bottom: 1.5rem;
+}
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.review-header .stars {
+  color: #f59e0b;
+}
+.review-header .review-author {
+  font-weight: 600;
+}
+.review-header .review-date {
+  color: var(--muted);
+  margin-left: auto; /* Gura datum na desnu stranu */
+}
+.review-body h4 {
+  margin: 0.5rem 0;
+}
+.review-body p {
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ========== NOVI stilovi za prikaz zvjezdica ========== */
+
+/* Dodajemo stil za numeričku ocjenu */
+.average-rating-number {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text);
+}
+.rating-summary .review-count {
+  /* Malo odmičemo broj recenzija od zvjezdica */
+  margin-left: 0.25rem;
+}
+
+/* Kontejner za zvjezdice - ovo je ključno */
+.stars-outer {
+  position: relative;
+  display: inline-block;
+  font-family: sans-serif; /* Osigurava da se zvjezdice ispravno prikažu */
+}
+
+/* Generiramo 5 praznih zvjezdica kao pozadinu */
+.stars-outer::before {
+  content: "☆☆☆☆☆";
+  color: var(--muted);
+  opacity: 0.4;
+}
+
+/* Unutarnji sloj koji sadrži popunjene zvjezdice */
+.stars-inner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  white-space: nowrap;
+  overflow: hidden; /* OVO JE MAGIJA: Prikazuje samo dio popunjenih zvjezdica */
+  width: 0; /* Širina se postavlja inline stilom iz PHP-a */
+}
+
+/* Generiramo 5 punih zvjezdica koje će biti "odrezane" na temelju postotka */
+.stars-inner::before {
+  content: "★★★★★";
+  color: #f59e0b; /* Zlatna boja */
+}
+
+/* Prilagođavamo veličinu zvjezdica na različitim mjestima */
+.rating-summary .stars-outer {
+  font-size: 1.2rem;
+}
+.review-card .stars-outer {
+  font-size: 1.1rem;
+}

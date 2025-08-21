@@ -1,0 +1,121 @@
+.auth-wrap {
+  display: grid;
+  place-items: center;
+  min-height: calc(100dvh - 180px);
+}
+.auth-card {
+  width: min(720px, 100%);
+  background: var(--surface-2);
+  border: 1px solid color-mix(in lab, var(--text), transparent 88%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+.auth-header h1 {
+  margin: 0;
+  font-size: clamp(1.4rem, 1rem + 1.2vw, 1.9rem);
+}
+.auth-header .muted {
+  margin-top: 0.25rem;
+}
+
+.auth-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.grid-2 {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr 1fr;
+}
+@media (max-width: 660px) {
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.field input,
+.field select {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid color-mix(in lab, var(--text), transparent 80%);
+  background: var(--bg);
+  color: var(--text);
+}
+.field input:invalid:not(:focus):not(:placeholder-shown) {
+  border-color: #ef4444;
+}
+.error {
+  color: #ef4444;
+  min-height: 1em;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.pw-field {
+  position: relative;
+}
+.pw-toggle {
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 1px solid color-mix(in lab, var(--text), transparent 80%);
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+}
+
+.pw-meter {
+  height: 8px;
+  border-radius: 999px;
+  background: color-mix(in lab, var(--text), transparent 90%);
+  overflow: hidden;
+}
+.pw-meter .bar {
+  height: 100%;
+  width: 0%;
+  background: var(--brand);
+  transition: width 0.2s ease;
+}
+.pw-rules {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.25rem 0.75rem;
+  padding: 0;
+  margin: 0.35rem 0 0;
+}
+.pw-rules li {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.pw-rules li.ok {
+  color: var(--success);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.w-full {
+  width: 100%;
+}
+.auth-footer {
+  margin-top: 0.75rem;
+  text-align: center;
+}
